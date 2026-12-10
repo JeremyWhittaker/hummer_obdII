@@ -4,7 +4,30 @@ This is the durable starting point for the next human or coding agent. Read
 [Safety](SAFETY.md) first, then check this file against the live node before
 making a change.
 
-**Current state, 2026-10-22.** The node's last complete recording ended cleanly
+**Current state, 2026-12-10.** Both Bluetooth bonds are restored and recording
+resumed. Until today the node had recorded nothing since the 2026-10-22 bond
+loss described below: every session file between those dates is a 778-byte
+header. The radar detector had lost its bond as well. BlueZ did not know it at
+all, and the collector logged `no bonded R-series detector` every minute. The
+watchdog reported `nothing to do (controller=up obd=? radar=?)` throughout,
+because a device BlueZ no longer lists reads as unknown, not down. Both were
+re-paired with the owner at the vehicle. The R8 was paired with the
+unidenr8 project's own `uniden_r8.cli pair --confirm --seconds 25 --then-read`
+while held in `BT Pairing` mode; it needed two attempts, and the collector
+connected after a restart. The OBDLink was paired after its button was pressed:
+a `KeyboardDisplay` agent answered `yes` to the six-digit confirmation, then
+trusted it, with `hummer-drive` stopped for the attempt. That gave
+`Paired`/`Bonded`/`Trusted: yes`. The existing `rfcomm0` bind then connected,
+and the first new session logged state of charge, speed, wheel speeds and pack
+power within 15 s. **Neither pairing needed sudo.** The system D-Bus policy
+lets any user call `org.bluez`, so the ordinary account can pair, and only the
+recorder stop/start needed root, which is already passwordless. The cause of
+the October loss is still unproven. No package was installed between
+2026-09-04 and 2026-12-10. `/var/lib/bluetooth` still carries its 2026-10-22
+11:57 mtime and holds two subdirectories, but listing them needs root. The
+journal is now persistent, so a recurrence will be recorded.
+
+**State on 2026-10-22.** The node's last complete recording ended cleanly
 at 09:51 MST with a whole final row, at the hour the previous evening's drain
 predicted the 10% reserve — the automatic reserve shutdown's first apparent
 occurrence, and still unproven, because the journal that holds its only two
